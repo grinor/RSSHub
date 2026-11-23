@@ -4,8 +4,8 @@ import InvalidParameterError from '@/errors/types/invalid-parameter';
 import type { DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
 import ofetch from '@/utils/ofetch';
-import { parseDate } from '@/utils/parse-date';
 import { getRouteLimit } from '@/utils/route-limit';
+import { parseDate } from '@/utils/time';
 
 import { renderDepthDescription } from './templates/depth';
 import { getSearchParams, rootUrl } from './utils';
@@ -98,6 +98,6 @@ async function handler(ctx) {
     return {
         title: `财联社 - ${title}`,
         link: currentUrl,
-        item: items,
+        item: items.filter((item, index, items) => items.findIndex((candidate) => candidate.link === item.link) === index),
     };
 }
